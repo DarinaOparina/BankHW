@@ -105,8 +105,6 @@ divide(10, 0)      # Запишет в app_logs.txt ошибку ZeroDivisionErr
 
 ### Тестирование и проверка качества кода
 
-Проект полностью покрыт автоматическими тестами `pytest` (включая проверку вывода в консоль через фикстуру `capsys` и изолированные файлы через `tmp_path`). Код валидирован линтером `flake8` на соответствие стандартам PEP 8.
-
 Для запуска тестов и проверки стиля используйте команды:
 ```bash
 # Запуск тестов
@@ -114,4 +112,20 @@ pytest
 
 # Проверка оформления кода
 flake8 src/decorators.py tests/test_decorators.py
+```
+
+### Работа с файлами (CSV и Excel)
+
+В модуле `src/file_reader.py` реализованы функции для считывания финансовых операций из табличных форматов с помощью библиотеки `pandas`:
+
+* **`read_csv_transactions(file_path: str) -> list[dict[Any, Any]]`** — считывает данные о транзакциях из CSV-файла (с разделителем `;`) и возвращает список словарей. В случае ошибки чтения или отсутствия файла возвращает пустой список.
+* **`read_excel_transactions(file_path: str) -> list[dict[Any, Any]]`** — считывает данные о транзакциях из Excel-файла (`.xlsx`) и возвращает список словарей. В случае ошибки чтения или отсутствия файла возвращает пустой список.
+
+#### Пример использования
+
+```python
+from src.file_reader import read_csv_transactions, read_excel_transactions
+
+csv_transactions = read_csv_transactions("data/transactions.csv")
+excel_transactions = read_excel_transactions("data/transactions_excel.xlsx")
 ```
