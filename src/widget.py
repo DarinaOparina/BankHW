@@ -9,7 +9,7 @@ def mask_account_card(data: str) -> str:
 
     name = " ".join(parts[:-1])
 
-    if name.lower() == "счёт":
+    if name.lower() in ("счёт", "счет"):
         masked_number = get_mask_account(number)
     else:
         masked_number = get_mask_card_number(number)
